@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tejeideas.johanhernandez.dpdns.org/sitemap.xml

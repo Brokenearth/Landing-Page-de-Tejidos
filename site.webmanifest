@@ -1,0 +1,17 @@
+{
+  "name": "Teje Ideas — Atelier de Crochet y Trapillo",
+  "short_name": "Teje Ideas",
+  "description": "Bolsos en trapillo, calzado para bebé, aretes y prendas tejidas 100% a mano en crochet bajo pedido en Colombia.",
+  "lang": "es-CO",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F6",
+  "theme_color": "#9E4A5C",
+  "icons": [
+    {
+      "src": "/assets/instagram/profile.jpg",
+      "sizes": "100x100",
+      "type": "image/jpeg"
+    }
+  ]
+}

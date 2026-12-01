@@ -153,23 +153,52 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const catalogCount = document.getElementById('catalogCount');
 let activeCategory = 'all';
 
+function updateCatalogCount(count) {
+  if (catalogCount) {
+    catalogCount.textContent = `${count} ${count === 1 ? 'pieza' : 'piezas'}`;
+  }
+}
+
 function renderCatalog(category, animateReveal = false) {
   if (!catalogGrid) return;
-  const items = category === 'all' ? CATALOG : CATALOG.filter((item) => item.category === category);
+  const existingCards = Array.from(catalogGrid.querySelectorAll('.piece-card[data-category]'));
 
-  if (catalogCount) {
-    catalogCount.textContent = `${items.length} ${items.length === 1 ? 'pieza' : 'piezas'}`;
+  if (existingCards.length > 0) {
+    let visibleCount = 0;
+    existingCards.forEach((card, index) => {
+      const matches = category === 'all' || card.dataset.category === category;
+      card.hidden = !matches;
+      if (matches) {
+        if (animateReveal && !prefersReducedMotion) {
+          card.classList.add('will-reveal');
+          card.style.transitionDelay = `${Math.min(visibleCount * 45, 270)}ms`;
+        } else {
+          card.classList.remove('will-reveal', 'visible');
+          card.style.transitionDelay = '0ms';
+        }
+        visibleCount += 1;
+      }
+    });
+    updateCatalogCount(visibleCount);
+
+    if (animateReveal && !prefersReducedMotion) {
+      observeReveals(catalogGrid.querySelectorAll('.piece-card:not([hidden]).will-reveal'));
+    }
+    return;
   }
+
+  const items = category === 'all' ? CATALOG : CATALOG.filter((item) => item.category === category);
+  updateCatalogCount(items.length);
 
   const useReveal = animateReveal && !prefersReducedMotion;
 
   catalogGrid.innerHTML = items
     .map(
       (item, index) => `
-      <article class="piece-card ${useReveal ? 'will-reveal' : ''}" style="transition-delay:${useReveal ? Math.min(index * 45, 270) : 0}ms">
+      <article class="piece-card ${useReveal ? 'will-reveal' : ''}" data-category="${item.category}" data-piece-id="${item.id}" style="transition-delay:${useReveal ? Math.min(index * 45, 270) : 0}ms">
         <button type="button" class="piece-trigger" data-piece-id="${item.id}" aria-label="Ver detalle de ${item.title}">
           <div class="piece-media">
-            <img src="${item.image}" alt="${item.title} — ${item.material}" loading="lazy" />
+            <img src="${item.image}" alt="${item.title} — ${item.material}" loading="lazy" decoding="async" />
             <span class="piece-badge">${item.categoryLabel}</span>
           </div>
           <div class="piece-body">
@@ -456,7 +485,16 @@ copyOrderBtn?.addEventListener('click', async () => {
   }
 });
 
-// Email link protection against Cloudflare Email Obfuscation proxies
+// Email link & inline text hydration against Cloudflare Email Obfuscation proxies
+const emailDisplay = document.getElementById('emailDisplay');
+if (emailDisplay) {
+  const user = emailDisplay.dataset.u || '';
+  const domain = emailDisplay.dataset.d || '';
+  if (user && domain) {
+    emailDisplay.textContent = `${user}@${domain}`;
+  }
+}
+
 const emailTrigger = document.getElementById('emailTrigger');
 emailTrigger?.addEventListener('click', () => {
   const user = emailTrigger.dataset.user || '';
