@@ -147,6 +147,14 @@ navLinks?.querySelectorAll('a').forEach((link) => {
   });
 });
 
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navLinks?.classList.contains('open')) {
+    navLinks.classList.remove('open');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+    menuBtn?.focus();
+  }
+});
+
 // Catalog rendering & category filtering
 const catalogGrid = document.getElementById('catalogGrid');
 const filterButtons = document.querySelectorAll('.filter-btn');
@@ -299,7 +307,7 @@ function openLightboxById(pieceId) {
 function updateLightboxContent(item) {
   if (!item) return;
   lightboxImg.src = item.image;
-  lightboxImg.alt = item.title;
+  lightboxImg.alt = `${item.title} — ${item.material}`;
   lightboxCat.textContent = item.categoryLabel;
   lightboxTitle.textContent = item.title;
   lightboxDesc.textContent = item.description;
@@ -307,6 +315,13 @@ function updateLightboxContent(item) {
   lightboxWa.href = buildWhatsAppUrl(
     `Hola Teje Ideas, me interesa cotizar la pieza "${item.title}" (${item.material}).`
   );
+}
+
+function getLightboxFocusable() {
+  if (!lightbox) return [];
+  return Array.from(
+    lightbox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  ).filter((el) => !el.hidden && el.offsetParent !== null);
 }
 
 function closeLightbox() {
@@ -341,9 +356,31 @@ lightbox?.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (!lightbox || lightbox.hidden) return;
-  if (event.key === 'Escape') closeLightbox();
-  if (event.key === 'ArrowLeft') stepLightbox(-1);
-  if (event.key === 'ArrowRight') stepLightbox(1);
+  if (event.key === 'Escape') {
+    closeLightbox();
+    return;
+  }
+  if (event.key === 'ArrowLeft') {
+    stepLightbox(-1);
+    return;
+  }
+  if (event.key === 'ArrowRight') {
+    stepLightbox(1);
+    return;
+  }
+  if (event.key === 'Tab') {
+    const focusable = getLightboxFocusable();
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 });
 
 // Animated metrics counters
@@ -447,11 +484,17 @@ const orderConfirmation = document.getElementById('orderConfirmation');
 const orderSummaryText = document.getElementById('orderSummaryText');
 const orderWaLink = document.getElementById('orderWaLink');
 const copyOrderBtn = document.getElementById('copyOrderBtn');
+const orderConsent = document.getElementById('orderConsent');
 
 let lastOrderMessage = '';
 
 orderForm?.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (orderConsent && !orderConsent.checked) {
+    orderConsent.reportValidity();
+    orderConsent.focus();
+    return;
+  }
   const nombre = document.getElementById('orderName')?.value.trim() || '';
   const tipo = document.getElementById('orderType')?.value || 'Bolso en trapillo';
   const detalles = document.getElementById('orderNotes')?.value.trim() || '';
@@ -485,21 +528,46 @@ copyOrderBtn?.addEventListener('click', async () => {
   }
 });
 
-// Email link & inline text hydration against Cloudflare Email Obfuscation proxies
-const emailDisplay = document.getElementById('emailDisplay');
-if (emailDisplay) {
-  const user = emailDisplay.dataset.u || '';
-  const domain = emailDisplay.dataset.d || '';
-  if (user && domain) {
-    emailDisplay.textContent = `${user}@${domain}`;
+// Privacy & technical cookies notice persistence
+const NOTICE_STORAGE_KEY = 'tejeideas_notice_ack';
+const privacyNotice = document.getElementById('privacyNotice');
+const privacyNoticeBtn = document.getElementById('privacyNoticeBtn');
+
+if (privacyNotice) {
+  let acknowledged = false;
+  try {
+    acknowledged = window.localStorage.getItem(NOTICE_STORAGE_KEY) === '1';
+  } catch {
+    acknowledged = false;
   }
+  if (!acknowledged) {
+    privacyNotice.hidden = false;
+  }
+  privacyNoticeBtn?.addEventListener('click', () => {
+    privacyNotice.hidden = true;
+    try {
+      window.localStorage.setItem(NOTICE_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  });
 }
 
-const emailTrigger = document.getElementById('emailTrigger');
-emailTrigger?.addEventListener('click', () => {
-  const user = emailTrigger.dataset.user || '';
-  const domain = emailTrigger.dataset.domain || '';
+// Email link & inline text hydration against Cloudflare Email Obfuscation proxies
+document.querySelectorAll('[data-email-display]').forEach((node) => {
+  const user = node.dataset.u || '';
+  const domain = node.dataset.d || '';
   if (user && domain) {
-    window.location.href = `mailto:${user}@${domain}`;
+    node.textContent = `${user}@${domain}`;
   }
+});
+
+document.querySelectorAll('[data-email-trigger]').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const user = trigger.dataset.user || '';
+    const domain = trigger.dataset.domain || '';
+    if (user && domain) {
+      window.location.href = `mailto:${user}@${domain}`;
+    }
+  });
 });

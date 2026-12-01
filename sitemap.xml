@@ -10,28 +10,28 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://tejeideas.johanhernandez.dpdns.org/assets/og-teje-ideas.jpg</image:loc>
-      <image:title>Teje Ideas — Bolsos en Trapillo y Crochet Hechos a Mano</image:title>
-      <image:caption>Catálogo artesanal de bolsos en trapillo, calzado para bebé, aretes y prendas tejidas a crochet bajo pedido.</image:caption>
+      <image:title>Teje Ideas — Bolsos en Trapillo y Crochet en Villavicencio y Colombia</image:title>
+      <image:caption>Catálogo artesanal de bolsos en trapillo, calzado para bebé, aretes y prendas tejidas a crochet bajo pedido en Villavicencio con envíos a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://tejeideas.johanhernandez.dpdns.org/assets/instagram/post-11.webp</image:loc>
       <image:title>Bolso Redondo Mantequilla en Trapillo</image:title>
-      <image:caption>Trapillo tono mantequilla con borla y herrajes dorados tejido a mano.</image:caption>
+      <image:caption>Trapillo tono mantequilla con borla y herrajes dorados tejido a mano en Villavicencio.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://tejeideas.johanhernandez.dpdns.org/assets/instagram/post-10.webp</image:loc>
       <image:title>Bolso Media Luna Rosa &amp; Gris</image:title>
-      <image:caption>Trapillo rosa empolvado, ribete gris perla y botón de madera.</image:caption>
+      <image:caption>Trapillo rosa empolvado, ribete gris perla y botón de madera tejido bajo pedido.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://tejeideas.johanhernandez.dpdns.org/assets/instagram/post-8.webp</image:loc>
       <image:title>Bolso Boho Ocre con Flecos</image:title>
-      <image:caption>Trapillo ocre mostaza y cadena dorada entretejida.</image:caption>
+      <image:caption>Trapillo ocre mostaza y cadena dorada entretejida hecho a mano en Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://tejeideas.johanhernandez.dpdns.org/assets/instagram/post-6.webp</image:loc>
       <image:title>Tote Bag Sol en Trapillo</image:title>
-      <image:caption>Trapillo amarillo cálido con textura acanalada.</image:caption>
+      <image:caption>Trapillo amarillo cálido con textura acanalada tejido a crochet.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://tejeideas.johanhernandez.dpdns.org/assets/instagram/post-7.webp</image:loc>
@@ -73,5 +73,29 @@
       <image:title>Blusa Calada &amp; Girasol Tejido</image:title>
       <image:caption>Hilo ligero rosa coral y amarillo girasol tejido a crochet.</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://tejeideas.johanhernandez.dpdns.org/privacidad.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tejeideas.johanhernandez.dpdns.org/terminos.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tejeideas.johanhernandez.dpdns.org/cookies.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tejeideas.johanhernandez.dpdns.org/reembolsos.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>
