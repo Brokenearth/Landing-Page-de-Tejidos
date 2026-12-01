@@ -900,7 +900,7 @@ textarea {
   margin-bottom: 0.4rem;
 }
 
-.form-field input,
+.form-field input:not([type="checkbox"]),
 .form-field select,
 .form-field textarea {
   width: 100%;
@@ -938,6 +938,7 @@ textarea {
 .consent-label input[type="checkbox"] {
   width: 18px;
   height: 18px;
+  padding: 0;
   margin-top: 2px;
   flex-shrink: 0;
   accent-color: var(--rose);

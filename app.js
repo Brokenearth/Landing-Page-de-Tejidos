@@ -13,7 +13,7 @@ const CATALOG = [
   },
   {
     id: 'bolso-media-luna',
-    title: 'Bolso Media Luna Rosa & Gris',
+    title: 'Bolso Media Luna Rosa y Gris',
     category: 'bolsos',
     categoryLabel: 'Bolsos en trapillo',
     material: 'Trapillo rosa empolvado, ribete gris perla y botón de madera',
@@ -73,7 +73,7 @@ const CATALOG = [
   },
   {
     id: 'conjunto-bebe-aguamarina',
-    title: 'Conjunto Bebé Gorro & Tenis',
+    title: 'Conjunto Bebé Gorro y Tenis',
     category: 'bebe',
     categoryLabel: 'Bebé y calzado',
     material: 'Lana antialérgica aguamarina y beige marfil',
@@ -113,7 +113,7 @@ const CATALOG = [
   },
   {
     id: 'top-calado-girasol',
-    title: 'Blusa Calada & Girasol Tejido',
+    title: 'Blusa Calada y Girasol Tejido',
     category: 'accesorios',
     categoryLabel: 'Aretes y prendas',
     material: 'Hilo ligero rosa coral y amarillo girasol',
