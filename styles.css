@@ -773,7 +773,7 @@ textarea {
   width: 124px;
   height: 124px;
   border-radius: 50%;
-  background: var(--rose-soft);
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, var(--rose-soft) 72%, #EED5DC 100%);
   border: 2px solid rgba(158, 74, 92, 0.55);
   box-shadow:
     0 10px 28px rgba(158, 74, 92, 0.12),
@@ -785,6 +785,15 @@ textarea {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
+.step-medallion::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(158, 74, 92, 0.28);
+  pointer-events: none;
+}
+
 .process-step:hover .step-medallion {
   transform: translateY(-3px);
   border-color: var(--rose);
@@ -792,8 +801,8 @@ textarea {
 }
 
 .step-icon {
-  width: 56px;
-  height: 56px;
+  width: 68px;
+  height: 68px;
 }
 
 .step-number {
@@ -881,8 +890,8 @@ textarea {
   }
 
   .step-icon {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
   }
 
   .step-number {
