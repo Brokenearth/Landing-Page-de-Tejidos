@@ -383,43 +383,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Animated metrics counters
-const metricEls = document.querySelectorAll('.metric-value[data-count]');
-if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-  metricEls.forEach((el) => {
-    el.textContent = `${el.dataset.count}${el.dataset.suffix || ''}`;
-  });
-} else {
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = Number.parseInt(el.dataset.count || '0', 10);
-        const suffix = el.dataset.suffix || '';
-        const duration = 950;
-        const start = performance.now();
-
-        const step = (now) => {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = `${Math.round(eased * target)}${suffix}`;
-          if (progress < 1) {
-            requestAnimationFrame(step);
-          } else {
-            el.textContent = `${target}${suffix}`;
-          }
-        };
-
-        requestAnimationFrame(step);
-        counterObserver.unobserve(el);
-      });
-    },
-    { threshold: 0.4 }
-  );
-  metricEls.forEach((el) => counterObserver.observe(el));
-}
-
 // Smooth requestAnimationFrame scroll loop for header, progress & parallax
 const parallaxBand = document.getElementById('parallaxBand');
 const parallaxImg = document.getElementById('parallaxImg');

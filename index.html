@@ -56,7 +56,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261201" />
+  <link rel="stylesheet" href="styles.css?v=20261203" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -785,57 +785,128 @@
     <!-- Proceso de Encargo a Medida -->
     <section class="section" id="proceso">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="section-header section-header-center" data-reveal>
           <span class="section-kicker">Cómo encargar tu pieza</span>
-          <h2 class="section-title">Del hilo elegido a tus manos en tres pasos</h2>
+          <h2 class="section-title">Del hilo elegido a tus manos</h2>
           <p class="section-copy">
-            Trabajamos bajo pedido en Villavicencio y con envíos a toda Colombia para que cada pieza salga como la imaginaste.
+            Cada pieza se teje bajo pedido en Villavicencio, con entrega local coordinada y envíos a toda Colombia.
           </p>
         </div>
 
-        <div class="process-grid">
-          <article class="process-card" data-reveal>
-            <span class="step-badge">Paso 1</span>
-            <h3>Elige modelo y paleta</h3>
-            <p>
-              Toma como referencia cualquiera de nuestros bolsos, calzados o aretes y define la combinación de colores que va contigo.
-            </p>
-          </article>
+        <div class="process-thread">
+          <svg
+            class="process-yarn-svg"
+            viewBox="0 0 1100 180"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M -20 96 C 65 96, 95 72, 180 72 C 265 72, 305 148, 370 148 C 445 148, 475 72, 550 72 C 625 72, 655 148, 730 148 C 795 148, 835 72, 920 72 C 1005 72, 1045 114, 1120 114"
+              fill="none"
+              stroke="var(--rose)"
+              stroke-opacity="0.45"
+              stroke-width="3"
+              stroke-dasharray="8 8"
+              stroke-linecap="round"
+            />
+          </svg>
 
-          <article class="process-card" data-reveal>
-            <span class="step-badge">Paso 2</span>
-            <h3>Confirmamos detalles</h3>
-            <p>
-              Por WhatsApp acordamos medidas, herrajes, botón o correa, precio exacto, envío y tiempo estimado de tejido antes de iniciar.
-            </p>
-          </article>
+          <ol class="process-steps">
+            <li class="process-step" data-reveal>
+              <div class="step-medallion">
+                <span class="step-number" aria-hidden="true">1</span>
+                <svg
+                  class="step-icon"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="31" cy="30" r="19" />
+                  <path d="M16 20c8 2 18 10 25 22" />
+                  <path d="M23 13c9 6 16 15 21 27" />
+                  <path d="M13 31c10-6 20-8 31-5" />
+                  <path d="M15 39c11-7 22-8 33-3" />
+                  <path d="M40 46c6 4 12 4 17 0" />
+                </svg>
+              </div>
+              <div class="step-content">
+                <h3>Elige y personaliza</h3>
+                <p>
+                  Escoge una referencia del catálogo y define los colores, el tamaño y los herrajes que prefieres.
+                </p>
+              </div>
+            </li>
 
-          <article class="process-card" data-reveal>
-            <span class="step-badge">Paso 3</span>
-            <h3>Tejido y entrega</h3>
-            <p>
-              Tejemos tu pieza a mano punto a punto, revisamos cada remate y coordinamos entrega en Villavicencio o envío nacional.
-            </p>
-          </article>
+            <li class="process-step" data-reveal>
+              <div class="step-medallion">
+                <span class="step-number" aria-hidden="true">2</span>
+                <svg
+                  class="step-icon"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 20a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H28l-11 8 2-8h-1a4 4 0 0 1-4-4V20Z" />
+                  <line x1="23" y1="24" x2="41" y2="24" />
+                  <line x1="23" y1="32" x2="36" y2="32" />
+                </svg>
+              </div>
+              <div class="step-content">
+                <h3>Confirmamos detalles</h3>
+                <p>
+                  Acordamos por WhatsApp las medidas, el valor exacto, el envío y la fecha de entrega antes de empezar.
+                </p>
+              </div>
+            </li>
+
+            <li class="process-step" data-reveal>
+              <div class="step-medallion">
+                <span class="step-number" aria-hidden="true">3</span>
+                <svg
+                  class="step-icon"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="13" y="25" width="38" height="7" rx="2" />
+                  <path d="M16 32h32v17a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V32Z" />
+                  <line x1="32" y1="25" x2="32" y2="52" />
+                  <path d="M32 25c-4-9-15-9-15-3 0 3 6 3 15 3Z" />
+                  <path d="M32 25c4-9 15-9 15-3 0 3-6 3-15 3Z" />
+                </svg>
+              </div>
+              <div class="step-content">
+                <h3>Tejido y entrega</h3>
+                <p>
+                  Tejemos tu pieza a mano punto a punto y coordinamos entrega en Villavicencio o envío nacional.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
 
-        <div class="metrics-band" data-reveal>
-          <div class="metric-tile">
-            <div class="metric-value" data-count="12" data-suffix="">12</div>
-            <div class="metric-label">Piezas en el catálogo</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-value" data-count="4" data-suffix="">4</div>
-            <div class="metric-label">Líneas de producto</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-value" data-count="3" data-suffix="">3</div>
-            <div class="metric-label">Pasos bajo pedido</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-value" data-count="1" data-suffix=":1">1:1</div>
-            <div class="metric-label">Atención personalizada</div>
-          </div>
+        <div class="process-cta" data-reveal>
+          <a class="btn btn-rose process-cta-btn" href="#contacto">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11.5" cy="11.5" r="7.5" />
+              <path d="M6.5 8.5c3 1 6 3.5 8.5 7.5" />
+              <path d="M5.5 12.5c3.5-2 7.5-2.5 11.5-1" />
+              <path d="M15.5 17.5c2.2 1.5 4.2 1.5 6 0" />
+            </svg>
+            <span>Personaliza tu pieza</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1207,6 +1278,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261201" defer></script>
+  <script src="app.js?v=20261203" defer></script>
 </body>
 </html>
